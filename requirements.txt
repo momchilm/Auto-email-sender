@@ -1,0 +1,3 @@
+email-validator~=2.3.0
+smtplib
+getpass4
