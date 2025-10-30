@@ -57,30 +57,32 @@ def send_mail(my_email,password,message):
         print(f"\nAn unexpected error occurred: {e}")
     return False
 
-def log_action(recipient_mail,subject,status):
+def log_action(recipient_mail,body,status):
     email_date=date.today()
     if os.path.exists("mail_log.csv"):
         with open("mail_log.csv","a") as file:
             writer = csv.DictWriter(file,fieldnames=["date","recipient","mail","status"])
-            writer.writerow({"date": email_date, "recipient": recipient_mail, "mail": subject, "status": status })
+            writer.writerow({"date": email_date, "recipient": recipient_mail, "mail": body, "status": status })
     else:
         with open("mail_log.csv", "w") as file:
             writer = csv.DictWriter(file, fieldnames=["date", "recipient", "mail", "status"])
             writer.writeheader()
-            writer.writerow({"date": email_date, "recipient": recipient_mail, "mail": subject, "status": status})
+            writer.writerow({"date": email_date, "recipient": recipient_mail, "mail": body, "status": status})
 
 def main():
-    my_email=input("Your email: ")
+    my_email=input("Your email: ").strip()
     while not isValid(my_email):
         my_email = input("Your email: ")
 
-    recipient_email = input("Recipient's email: ")
+    recipient_email = input("Recipient's email: ").strip()
     while not isValid(recipient_email):
         recipient_email = input("Recipient's email: ")
 
     password=getpass.getpass("Your 16 digit App Password from Google: ")
-    subject=input("Subject of the email: ")
-    body=input("This is the body of the email: ")
+    subject=input("Subject of the email: ").strip()
+    body=input("This is the body of the email: ").strip(
+
+    )
 
     message=create_email(my_email,recipient_email,subject,body)
 
@@ -89,6 +91,8 @@ def main():
         status="SUCCESS"
     else:
         status="FAILURE"
+    log_action(recipient_email,body,status)
+
 
 if __name__=="__main__":
     main()
