@@ -2,3 +2,9 @@ date,recipient,mail,status
 2025-10-30,momchilsan@gmail.com,this is a test ...,FAILURE
 2025-10-30,momchilsan@gmail.com,this is a second test of workflow,FAILURE
 2025-10-30,momchilsan@gmail.com,testing the smtp server error,SUCCESS
+2025-10-31,momchilsan@gmail.com,testing the yes/no function in send email,FAILURE
+2025-10-31,momchilsan@gmail.com,testing the yes no function,FAILURE
+2025-10-31,momchilsan@gmail.com,testing the yes no func,SUCCESS
+2025-10-31,momchilsan@gmail.com,testing the no func,FAILURE
+2025-10-31,momchilsan@gmail.com,testing the test 123,FAILURE
+2025-11-16,abc@gmail.com,testing the test mode body,SUCCESS
